@@ -305,11 +305,11 @@ Comprobaciones que solo pueden hacerse cuando ocurran:
   `recordatorios.yml` creyendo que no funcionaba; no era necesario, pero no
   estorba. El paso de keepalive solo hace algo cuando
   el repositorio lleva 50 días sin commits.
-- [ ] **Primera sesión real del curso**: al añadirla a `sesiones.org` y hacer
-  push, el run de "Push Web Deploy" debe enviar el aviso a todos los
-  participantes. Mirar el log del paso "Enviar aviso de sesiones nuevas". Ese
-  camino se ha probado en simulación local, pero no con un envío real.
-- [ ] **Primer recordatorio automático** la víspera de esa sesión.
+- [x] **Primera sesión real del curso**: verificada el 02/10/2026. Al añadir la
+  sesión del 27/10/2026 a `sesiones.org`, el push envió el aviso a las 23
+  direcciones.
+- [x] **Primer recordatorio automático** la víspera de esa sesión: verificado
+  el 26/10/2026 (run programado de las 06:58 UTC, enviado a 23 direcciones).
 
 Mejoras pendientes, no urgentes:
 
