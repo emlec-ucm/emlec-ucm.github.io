@@ -121,7 +121,7 @@ def parse_sessions(org_text):
     cuyo título empieza por YYYY-MM-DD), en el orden en que aparecen.
 
     Cada sesión es un dict con: date (str), date_obj (date), speakers,
-    location, time (pueden faltar).
+    title, location, time (pueden faltar).
     """
     raw = []
     current = None
@@ -151,6 +151,9 @@ def parse_sessions(org_text):
             m = re.match(r":SPEAKERS:\s+(.+)", st)
             if m:
                 s["speakers"] = m.group(1).strip()
+            m = re.match(r":TALK_TITLE:\s+(.+)", st)
+            if m:
+                s["title"] = m.group(1).strip()
             m = re.match(r":LOCATION:\s+(.+)", st)
             if m:
                 s["location"] = m.group(1).strip()
@@ -216,6 +219,8 @@ def session_table_html(s):
         ("👤", "Ponente(s)", s.get("speakers", "–")),
         ("📍", "Lugar", s.get("location", "–")),
     ]
+    if s.get("title"):
+        rows.insert(3, ("🎤", "Título", s["title"]))
     tr = "".join(
         f'<tr><td style="padding: 6px 12px;">{icon} <strong>{label}:</strong></td>'
         f'<td style="padding: 6px 12px;">{html.escape(value)}</td></tr>'
@@ -225,12 +230,15 @@ def session_table_html(s):
 
 
 def session_table_text(s):
-    return "\n".join([
+    lines = [
         f"📅 Fecha: {format_date_es(s['date_obj'])}",
         f"🕐 Hora: {s.get('time', '–')}",
         f"👤 Ponente(s): {s.get('speakers', '–')}",
         f"📍 Lugar: {s.get('location', '–')}",
-    ])
+    ]
+    if s.get("title"):
+        lines.insert(3, f"🎤 Título: {s['title']}")
+    return "\n".join(lines)
 
 
 def wrap_html(inner_html):
