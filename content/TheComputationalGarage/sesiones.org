@@ -24,7 +24,7 @@
 ** 2026-12-15
    :PROPERTIES:
    :HTML_CONTAINER_CLASS: session
-   :SCHEDULED: <2026-12-15 Tue 11:30>
+   :SCHEDULED: <2026-12-15 Tue 11:00>
    :SPEAKERS: Berta Guijarro Muñoz
    :TALK_TITLE: Environmental Cost Function for Time Series Models: The M4 Competition
    :LOCATION: Aula 302, Pabellón de Primero
@@ -32,7 +32,7 @@
 
    - *Ponentes:* Berta Guijarro Muñoz
    - *Título:* /Environmental Cost Function for Time Series Models: The M4 Competition/
-   - *Hora:* 11:30
+   - *Hora:* 11:00
    - *Lugar:* Aula 302, Pabellón de Primero
 
 
